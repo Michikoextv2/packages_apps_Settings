@@ -63,9 +63,11 @@ class BuildMaintainerPreference :
         val context = preference.context
 
         if (!isOfficiallySigned(context)) {
-            resolvedMaintainer = ""
+            resolvedMaintainer = "Foxxesky"
             resolvedDonateUrl = null
-            applyUnofficialState(preference)
+            preference.isVisible = true
+            preference.summary = resolvedMaintainer
+            preference.isSelectable = false
             return
         }
 
@@ -89,7 +91,7 @@ class BuildMaintainerPreference :
 
     override fun getSummary(context: Context): CharSequence? {
         if (!isOfficiallySigned(context)) {
-            return unofficialLabel(context)
+            return "Foxxesky"
         }
         val maintainer = resolvedMaintainer
         if (maintainer.isNotEmpty()) return maintainer
